@@ -10,7 +10,9 @@ export class LastAddedCommand extends Command {
   private readonly amount = 5;
 
   public run(message: Message) {
-    message.channel.send(['```', ...this.getLastAddedSounds(), '```'].join('\n'));
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(['```', ...this.getLastAddedSounds(), '```'].join('\n'));
+    }
   }
 
   private getLastAddedSounds() {

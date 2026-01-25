@@ -36,7 +36,9 @@ export default class AttachmentDownloader extends BaseDownloader {
 
       // NOTE: Checked for attachment name during validation
       const name = attachment.name!.split('.')[0];
-      message.channel.send(localize.t('commands.add.success', { name }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.add.success', { name }));
+      }
     }
   }
 

@@ -25,16 +25,20 @@ export class LanguageCommand extends ConfigCommand {
       this.getLanguageMap().findKey((value, key) => [key, value].includes(chosenLanguage));
 
     if (!language) {
-      message.channel.send({ embeds: [this.help()] });
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send({ embeds: [this.help()] });
+      }
       return;
     }
 
     this.config.set('language', [language]);
     localize.setLocale(language);
 
-    message.channel.send(
-      localize.t('commands.lang.success', { flag: FLAGS[language], language: chosenLanguage })
-    );
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(
+        localize.t('commands.lang.success', { flag: FLAGS[language], language: chosenLanguage })
+      );
+    }
   }
 
   private help() {

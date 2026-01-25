@@ -29,7 +29,9 @@ export default class YoutubeDownloader extends BaseDownloader {
     try {
       this.validator.validate(soundName, url);
       await this.addSound({ end, soundName, start, url });
-      message.channel.send(localize.t('commands.add.success', { name: soundName }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.add.success', { name: soundName }));
+      }
     } catch (error) {
       this.handleError(message, error as Error);
     }

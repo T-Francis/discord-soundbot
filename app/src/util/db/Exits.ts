@@ -2,12 +2,14 @@ import connection from './connection';
 
 const table = 'exits';
 
-export const get = (userId: string) => connection.get(`${table}.${userId}`).value();
-export const exists = (userId: string) => !!get(userId);
+export const get = (userId: string) => connection.data.exits[userId];
+export const exists = (userId: string) => !!connection.data.exits[userId];
 export const add = (userId: string, sound: string) => {
-  connection.set(`${table}.${userId}`, sound).write();
+  connection.data.exits[userId] = sound;
+  connection.write();
 };
 
 export const remove = (userId: string) => {
-  connection.unset(`${table}.${userId}`).write();
+  delete connection.data.exits[userId];
+  connection.write();
 };

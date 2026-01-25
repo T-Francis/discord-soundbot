@@ -14,11 +14,15 @@ export default abstract class BaseDownloader {
 
   protected handleError(message: Message, error: Error) {
     if (HANDLED_ERRORS.includes(error.name)) {
-      message.channel.send(error.message);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(error.message);
+      }
       return;
     }
 
     console.error(error);
-    message.channel.send(localize.t('errors.unspecific'));
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(localize.t('errors.unspecific'));
+    }
   }
 }

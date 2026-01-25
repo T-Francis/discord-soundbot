@@ -39,7 +39,9 @@ export default class MessageHandler {
     const commandToRun = this.commands.get(command);
 
     if (commandToRun.elevated && !userHasElevatedRole(message.member)) {
-      message.channel.send(localize.t('errors.unauthorized'));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('errors.unauthorized'));
+      }
       return;
     }
 

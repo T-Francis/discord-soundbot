@@ -29,27 +29,35 @@ export class AvatarCommand extends ConfigCommand implements UserCommand {
     }
 
     if (message.attachments.size !== 1) {
-      message.channel.send(this.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+      }
       return;
     }
 
     this.user.setAvatar(message.attachments.first()!.url).catch(() => {
-      message.channel.send(localize.t('commands.avatar.errors.tooFast'));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.avatar.errors.tooFast'));
+      }
     });
   }
 
   private listAvatar(message: Message) {
     if (!this.user.avatarURL()) {
-      message.channel.send(
-        localize.t('commands.avatar.errors.noAvatar', { prefix: this.config.prefix })
-      );
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(
+          localize.t('commands.avatar.errors.noAvatar', { prefix: this.config.prefix })
+        );
+      }
       return;
     }
 
-    message.channel.send(
-      localize.t('commands.avatar.url', {
-        url: this.user.displayAvatarURL({ size: 256 })
-      })
-    );
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(
+        localize.t('commands.avatar.url', {
+          url: this.user.displayAvatarURL({ size: 256 })
+        })
+      );
+    }
   }
 }

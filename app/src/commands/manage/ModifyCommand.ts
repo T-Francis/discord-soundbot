@@ -24,7 +24,9 @@ export class ModifyCommand extends Command {
 
     const options = MODIFIER_OPTIONS[modifier];
     if (!options) {
-      message.channel.send(localize.t('commands.modify.notFound', { modifier }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.modify.notFound', { modifier }));
+      }
       return;
     }
 
@@ -32,7 +34,9 @@ export class ModifyCommand extends Command {
       commandParams.length < options.parameters.min ||
       commandParams.length > options.parameters.max
     ) {
-      message.channel.send(options.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(options.usage);
+      }
       return;
     }
 
@@ -41,7 +45,9 @@ export class ModifyCommand extends Command {
     try {
       await this.performModification(fileInfo, modifier, commandParams);
       await this.replace(fileInfo);
-      message.channel.send(localize.t('commands.modify.success', { modifier, sound }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.modify.success', { modifier, sound }));
+      }
     } catch (error) {
       this.handleError(message, error as Error, { modifier, sound });
     }
@@ -105,10 +111,14 @@ export class ModifyCommand extends Command {
 
   private handleError(message: Message, error: Error, { modifier, sound }: ErrorParams) {
     if (error instanceof FormatError) {
-      message.channel.send(error.message);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(error.message);
+      }
       return;
     }
 
-    message.channel.send(localize.t('commands.modify.error', { modifier, sound }));
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(localize.t('commands.modify.error', { modifier, sound }));
+    }
   }
 }

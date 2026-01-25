@@ -15,13 +15,17 @@ export class RemoveCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length !== this.numberOfParameters) {
-      message.channel.send(this.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+      }
       return;
     }
 
     const sound = params.shift()!;
     if (!existsSound(sound)) {
-      message.channel.send(localize.t('commands.remove.notFound', { sound }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.remove.notFound', { sound }));
+      }
       return;
     }
 
@@ -29,6 +33,8 @@ export class RemoveCommand extends Command {
     fs.unlinkSync(file);
     sounds.remove(sound);
 
-    message.channel.send(localize.t('commands.remove.success', { sound }));
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(localize.t('commands.remove.success', { sound }));
+    }
   }
 }

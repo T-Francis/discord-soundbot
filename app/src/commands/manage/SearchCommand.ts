@@ -13,13 +13,15 @@ export class SearchCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length !== this.numberOfParameters) {
-      message.channel.send(this.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+      }
       return;
     }
 
     const tag = params.shift()!;
-    const results = getSounds().filter(sound => sound.includes(tag));
-    sounds.withTag(tag).forEach(sound => results.push(sound));
+    const results = getSounds().filter((sound: string) => sound.includes(tag));
+    sounds.withTag(tag).forEach((sound: string) => results.push(sound));
 
     if (!results.length) {
       message.author.send(localize.t('commands.search.notFound'));

@@ -6,6 +6,8 @@ export class PingCommand extends Command {
   public readonly triggers = ['ping'];
 
   public run(message: Message) {
-    message.channel.send('Pong!');
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send('Pong!');
+    }
   }
 }

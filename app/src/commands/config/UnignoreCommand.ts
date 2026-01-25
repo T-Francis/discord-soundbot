@@ -13,14 +13,18 @@ export class UnignoreCommand extends Command {
   public run(message: Message) {
     const { users } = message.mentions;
     if (users.size < 1) {
-      message.channel.send(this.usage);
-      message.channel.send(localize.t('helpers.userFinder.error'));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+        message.channel.send(localize.t('helpers.userFinder.error'));
+      }
       return;
     }
 
     users.forEach(user => {
       ignoreList.remove(user.id);
-      message.channel.send(localize.t('commands.ignore.remove', { user: user.username }));
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(localize.t('commands.ignore.remove', { user: user.username }));
+      }
     });
   }
 }

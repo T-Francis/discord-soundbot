@@ -59,7 +59,7 @@ export default class SoundBot extends Client {
   }
 
   private addEventListeners() {
-    this.on('ready', this.onReady);
+    this.on('clientReady', this.onReady);
     this.on('messageCreate', this.onMessage);
     this.on('voiceStateUpdate', this.onUserLeavesVoiceChannel);
     this.on('voiceStateUpdate', this.onUserJoinsVoiceChannel);
@@ -85,7 +85,7 @@ export default class SoundBot extends Client {
     const sound = entrances.get(member.id);
     if (!getSounds().includes(sound)) return;
 
-    this.queue.add(new QueueItem(sound, currentVoiceChannel));
+    this.queue.add(new QueueItem(sound as string, currentVoiceChannel));
   }
 
   private onUserLeavesVoiceChannel(oldState: VoiceState, newState: VoiceState) {
@@ -99,7 +99,7 @@ export default class SoundBot extends Client {
     const sound = exits.get(member.id);
     if (!getSounds().includes(sound)) return;
 
-    this.queue.add(new QueueItem(sound, previousVoiceChannel));
+    this.queue.add(new QueueItem(sound as string, previousVoiceChannel));
   }
 
   private onMessage(message: Message) {

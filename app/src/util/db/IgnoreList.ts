@@ -1,20 +1,18 @@
 import connection from './connection';
 
-export const exists = (id: string) =>
-  !!connection
-    .get('ignoreList')
-    .find(v => v === id)
-    .value();
+export const exists = (id: string) => {
+  return Array.isArray(connection.data.ignoreList) && connection.data.ignoreList.includes(id);
+};
 
 export const add = (id: string) => {
   if (exists(id)) return;
-
-  connection.get('ignoreList').push(id).write();
+  if (!Array.isArray(connection.data.ignoreList)) connection.data.ignoreList = [];
+  connection.data.ignoreList.push(id);
+  connection.write();
 };
 
 export const remove = (id: string) => {
-  connection
-    .get('ignoreList')
-    .remove(v => v === id)
-    .write();
+  if (!Array.isArray(connection.data.ignoreList)) return;
+  connection.data.ignoreList = connection.data.ignoreList.filter((v: string) => v !== id);
+  connection.write();
 };

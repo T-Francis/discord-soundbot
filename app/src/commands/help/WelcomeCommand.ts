@@ -8,6 +8,8 @@ export class WelcomeCommand extends ConfigCommand {
   public readonly triggers = ['welcome'];
 
   public run(message: Message) {
-    message.channel.send(localize.t('welcome', { prefix: this.config.prefix }));
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(localize.t('welcome', { prefix: this.config.prefix }));
+    }
   }
 }

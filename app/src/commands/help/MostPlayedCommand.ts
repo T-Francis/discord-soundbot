@@ -12,7 +12,9 @@ export class MostPlayedCommand extends Command {
     const formattedMessage = this.getFormattedMessage();
     if (!formattedMessage) return;
 
-    message.channel.send(formattedMessage);
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send(formattedMessage);
+    }
   }
 
   private getFormattedMessage() {
@@ -29,7 +31,7 @@ export class MostPlayedCommand extends Command {
   }
 
   private formatSounds(sounds: Sound[], soundLength: number, countLength: number) {
-    const lines = sounds.map(sound => {
+    const lines = sounds.map((sound: Sound) => {
       const spacesForSound = ' '.repeat(soundLength - sound.name.length + 1);
       const spacesForCount = ' '.repeat(countLength - String(sound.count).length);
       return `${sound.name}:${spacesForSound}${spacesForCount}${sound.count}`;

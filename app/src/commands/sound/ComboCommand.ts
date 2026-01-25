@@ -15,7 +15,9 @@ export class ComboCommand extends QueueCommand {
     if (!message.member) return;
 
     if (params.length < this.numberOfParameters) {
-      message.channel.send(this.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+      }
       return;
     }
 

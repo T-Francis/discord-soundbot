@@ -11,7 +11,9 @@ export class DownloadCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length !== this.numberOfParameters) {
-      message.channel.send(this.usage);
+      if ('send' in message.channel && typeof message.channel.send === 'function') {
+        message.channel.send(this.usage);
+      }
       return;
     }
 
@@ -19,6 +21,8 @@ export class DownloadCommand extends Command {
     if (!existsSound(sound)) return;
 
     const attachment = new AttachmentBuilder(getPathForSound(sound));
-    message.channel.send({ files: [attachment] });
+    if ('send' in message.channel && typeof message.channel.send === 'function') {
+      message.channel.send({ files: [attachment] });
+    }
   }
 }
