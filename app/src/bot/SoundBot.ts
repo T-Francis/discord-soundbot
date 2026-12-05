@@ -14,6 +14,7 @@ import QueueItem from '~/queue/QueueItem';
 import SoundQueue from '~/queue/SoundQueue';
 import * as entrances from '~/util/db/Entrances';
 import * as exits from '~/util/db/Exits';
+import { describeGuilds, handlesGuild } from '~/util/handlesGuild';
 import localize from '~/util/i18n/localize';
 import { getSounds } from '~/util/SoundUtil';
 
@@ -72,12 +73,14 @@ export default class SoundBot extends Client {
 
     this.user.setActivity(this.config.game);
     this.commands.registerUserCommands(this.user);
+    console.info(`Ready! Logged in as ${this.user.tag} (${describeGuilds()})`);
   }
 
   private onUserJoinsVoiceChannel(oldState: VoiceState, newState: VoiceState) {
     const { channel: previousVoiceChannel } = oldState;
     const { channel: currentVoiceChannel, member } = newState;
 
+    if (!handlesGuild(newState.guild.id)) return;
     if (!member) return;
     if (!currentVoiceChannel || previousVoiceChannel === currentVoiceChannel) return;
     if (!entrances.exists(member.id)) return;
@@ -92,6 +95,7 @@ export default class SoundBot extends Client {
     const { channel: previousVoiceChannel } = oldState;
     const { channel: currentVoiceChannel, member } = newState;
 
+    if (!handlesGuild(oldState.guild.id)) return;
     if (!member) return;
     if (!previousVoiceChannel || previousVoiceChannel === currentVoiceChannel) return;
     if (!exits.exists(member.id)) return;
@@ -103,10 +107,13 @@ export default class SoundBot extends Client {
   }
 
   private onMessage(message: Message) {
+    if (!handlesGuild(message.guild?.id)) return;
+
     this.messageHandler.handle(message);
   }
 
   private onBotJoinsServer(guild: Guild) {
+    if (!handlesGuild(guild.id)) return;
     if (!guild.available) return;
 
     const channel = this.findFirstWritableChannel(guild);
