@@ -7,7 +7,7 @@ describe('IgnoreList', () => {
   const userId = '123';
 
   beforeEach(() => {
-    connection.set('ignoreList', []).write();
+    connection.data.ignoreList = [];
   });
 
   it('adds users', () => {
@@ -17,15 +17,15 @@ describe('IgnoreList', () => {
   });
 
   it('does nothing when user already added', () => {
-    jest.spyOn(connection, 'get');
     add(userId);
     add(userId);
 
-    // NOTE: Once for checking+adding, one more for checking if exists
-    expect(connection.get).toHaveBeenCalledTimes(3);
+    expect(connection.data.ignoreList).toEqual([userId]);
+    expect(connection.write).toHaveBeenCalledTimes(1);
   });
 
   it('removes users', () => {
+    add(userId);
     remove(userId);
 
     expect(exists(userId)).toBe(false);
