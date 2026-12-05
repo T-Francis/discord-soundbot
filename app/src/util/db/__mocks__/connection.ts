@@ -10,4 +10,6 @@ const connection = {
   write: jest.fn()
 };
 
+export const initDb = jest.fn();
+
 export default connection;

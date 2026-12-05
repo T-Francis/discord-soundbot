@@ -12,6 +12,7 @@ import {
 import Config from '~/config/Config';
 import QueueItem from '~/queue/QueueItem';
 import SoundQueue from '~/queue/SoundQueue';
+import { initDb } from '~/util/db/connection';
 import * as entrances from '~/util/db/Entrances';
 import * as exits from '~/util/db/Exits';
 import { describeGuilds, handlesGuild } from '~/util/handlesGuild';
@@ -51,8 +52,10 @@ export default class SoundBot extends Client {
     this.addEventListeners();
   }
 
-  public start() {
-    this.login(this.config.token);
+  public async start() {
+    // without it, the first write replaces db.json with an empty database
+    await initDb();
+    await this.login(this.config.token);
   }
 
   public registerAdditionalCommands(commands: Command[]) {
