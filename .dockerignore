@@ -1,0 +1,13 @@
+.git
+.env
+.vscode
+data
+*.md
+compose*.yaml
+app/node_modules
+app/dist
+app/coverage
+app/tsconfig.tsbuildinfo
+app/config/config.json
+app/db.json
+app/sounds

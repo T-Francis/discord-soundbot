@@ -1,0 +1,14 @@
+# Development, loaded by default by "docker compose up": only plays on the DEV_GUILD_ID server, rebuilds on every change.
+name: discord-soundbot-dev
+services:
+  discord-soundbot:
+    build: { context: ., target: dev }
+    image: discord-soundbot:dev
+    # TypeScript is compiled into /app/dist at each start
+    read_only: false
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./app/src:/app/src:ro
+      - ./app/bin:/app/bin:ro
+      - ./app/config/locales:/app/config/locales:ro

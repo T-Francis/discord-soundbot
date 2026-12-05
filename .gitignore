@@ -1,2 +1,4 @@
 .env
 .vscode/sftp.json
+data/
+compose.prod.yaml

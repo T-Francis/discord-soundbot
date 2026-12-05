@@ -1,0 +1,24 @@
+# Common base: "docker compose up" adds compose.override.yaml (development); a production adds its own overlay
+# (compose.prod.yaml.example). The bot's settings, token included, are in config/config.json of the data folder;
+# .env only holds packaging values: see .env.example.
+services:
+  discord-soundbot:
+    build: { context: ., target: prod }
+    image: discord-soundbot:latest
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    # forwards stop signals to node
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # optional, so the base still resolves without it
+    env_file:
+      - path: .env
+        required: false
+    # set here, they win over .env
+    environment:
+      NODE_ENV: production
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ${DATA_VOLUME:-./data}:/data    # db.json, sounds/, config/config.json
