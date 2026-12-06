@@ -1,5 +1,5 @@
 # Common base: "docker compose up" adds compose.override.yaml (development); a production adds its own overlay
-# (compose.prod.yaml.example). The bot's settings, token included, are in config/config.json of the data folder;
+# (compose.prod.yaml.example). The bot's settings, token included, are in config/config.json of the storages folder;
 # .env only holds packaging values: see .env.example.
 services:
   discord-soundbot:
@@ -21,4 +21,5 @@ services:
       NODE_ENV: production
       TZ: ${TZ:-Europe/Paris}
     volumes:
-      - ${DATA_VOLUME:-./data}:/data    # db.json, sounds/, config/config.json
+      - ${STORAGES_VOLUME:-./storages}:/data    # what is backed up: db.json, sounds/, config/config.json
+      - ${RUNTIME_VOLUME:-./runtime}:/runtime    # what the bot recreates by itself (nothing for now)

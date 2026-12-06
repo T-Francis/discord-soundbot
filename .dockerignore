@@ -1,7 +1,8 @@
 .git
 .env
 .vscode
-data
+storages
+runtime
 *.md
 compose*.yaml
 app/node_modules

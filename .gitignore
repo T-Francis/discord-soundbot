@@ -1,4 +1,6 @@
 .env
 .vscode/sftp.json
-data/
+storages/
+runtime/*
+!runtime/.gitkeep
 compose.prod.yaml

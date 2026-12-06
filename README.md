@@ -7,7 +7,7 @@ Every credits and interest must go there.
 I just repacked it for personal convenience: the bot's code is in `app/`, its Docker packaging at the root.
 
 ## Data folder
-The bot works in its current folder, mounted as `/data` (`./data` by default, `DATA_VOLUME` in `.env` to change it):
+The bot works in its current folder, mounted as `/data` (`./storages` by default, `STORAGES_VOLUME` in `.env` to change it; `./runtime`, mounted as `/runtime`, is for files the bot recreates by itself):
 - `config/config.json`, from `app/config/config.example.json`: `clientId` and `token` come from the [Discord developer portal](https://discord.com/developers/applications), in your application: Application ID (General Information), and Bot > Reset Token (shown once, revokes the previous one). The other settings change with the bot's `config` command, which writes them there.
 - `sounds/`: must exist, even empty (`app/sounds/` has two to start with).
 - `db.json`: created by the bot (play counts, tags, entrances and exits, ignored users).
