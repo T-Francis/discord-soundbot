@@ -1,8 +1,3 @@
 # Production is an overlay of compose.yaml, specific to each hosting: ours is not versioned.
 # It adds what the base lacks to run as a service: project name, container name, restart policy; STORAGES_VOLUME in .env.
 # Run: docker compose -f compose.yaml -f compose.prod.yaml up -d --build
-name: discord-soundbot
-services:
-  discord-soundbot:
-    container_name: discord-soundbot
-    restart: unless-stopped

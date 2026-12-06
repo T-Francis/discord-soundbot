@@ -4,6 +4,7 @@
 storages
 runtime
 *.md
+.deployed
 compose*.yaml
 app/node_modules
 app/dist
