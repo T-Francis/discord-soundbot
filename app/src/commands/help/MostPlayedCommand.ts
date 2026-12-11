@@ -2,6 +2,7 @@ import { Message } from 'discord.js';
 
 import Sound from '~/util/db/models/Sound';
 import * as soundsDb from '~/util/db/Sounds';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -12,9 +13,7 @@ export class MostPlayedCommand extends Command {
     const formattedMessage = this.getFormattedMessage();
     if (!formattedMessage) return;
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(formattedMessage);
-    }
+    reply(message, formattedMessage);
   }
 
   private getFormattedMessage() {

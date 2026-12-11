@@ -4,6 +4,7 @@ import fs from 'fs';
 import * as soundsDb from '~/util/db/Sounds';
 import localize from '~/util/i18n/localize';
 import { getExtensionForSound, getSounds } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -17,9 +18,7 @@ export class RenameCommand extends Command {
     if (!message.member) return;
 
     if (params.length !== this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
@@ -27,16 +26,12 @@ export class RenameCommand extends Command {
     const sounds = getSounds();
 
     if (!sounds.includes(oldName)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.rename.notFound', { oldName }));
-      }
+      reply(message, localize.t('commands.rename.notFound', { oldName }));
       return;
     }
 
     if (sounds.includes(newName)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('errors.sounds.exists', { sound: newName }));
-      }
+      reply(message, localize.t('errors.sounds.exists', { sound: newName }));
       return;
     }
 
@@ -46,8 +41,6 @@ export class RenameCommand extends Command {
     fs.renameSync(oldFile, newFile);
     soundsDb.rename(oldName, newName);
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(localize.t('commands.rename.success', { newName, oldName }));
-    }
+    reply(message, localize.t('commands.rename.success', { newName, oldName }));
   }
 }

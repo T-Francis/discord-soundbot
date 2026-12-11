@@ -2,6 +2,7 @@ import { Message } from 'discord.js';
 
 import * as ignoreList from '~/util/db/IgnoreList';
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -13,18 +14,14 @@ export class IgnoreCommand extends Command {
   public run(message: Message) {
     const { users } = message.mentions;
     if (users.size < 1) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-        message.channel.send(localize.t('helpers.userFinder.error'));
-      }
+      reply(message, this.usage);
+      reply(message, localize.t('helpers.userFinder.error'));
       return;
     }
 
     users.forEach(user => {
       ignoreList.add(user.id);
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.ignore.add', { user: user.username }));
-      }
+      reply(message, localize.t('commands.ignore.add', { user: user.username }));
     });
   }
 }

@@ -3,6 +3,7 @@ import { Message } from 'discord.js';
 import QueueItem from '~/queue/QueueItem';
 import localize from '~/util/i18n/localize';
 import { existsSound } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import QueueCommand from '../base/QueueCommand';
 
@@ -15,9 +16,7 @@ export class NextCommand extends QueueCommand {
     if (!message.member) return;
 
     if (params.length !== this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 

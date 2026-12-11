@@ -1,6 +1,7 @@
 import { AttachmentBuilder, Message } from 'discord.js';
 
 import { existsSound, getPathForSound } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -11,9 +12,7 @@ export class DownloadCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length !== this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
@@ -21,8 +20,6 @@ export class DownloadCommand extends Command {
     if (!existsSound(sound)) return;
 
     const attachment = new AttachmentBuilder(getPathForSound(sound));
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send({ files: [attachment] });
-    }
+    reply(message, { files: [attachment] });
   }
 }

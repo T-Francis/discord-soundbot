@@ -1,6 +1,7 @@
 import { ClientUser, Message } from 'discord.js';
 
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import ConfigCommand from '../base/ConfigCommand';
 import UserCommand from '../base/UserCommand';
@@ -29,35 +30,26 @@ export class AvatarCommand extends ConfigCommand implements UserCommand {
     }
 
     if (message.attachments.size !== 1) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
     this.user.setAvatar(message.attachments.first()!.url).catch(() => {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.avatar.errors.tooFast'));
-      }
+      reply(message, localize.t('commands.avatar.errors.tooFast'));
     });
   }
 
   private listAvatar(message: Message) {
     if (!this.user.avatarURL()) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(
-          localize.t('commands.avatar.errors.noAvatar', { prefix: this.config.prefix })
-        );
-      }
+      reply(message, localize.t('commands.avatar.errors.noAvatar', { prefix: this.config.prefix }));
       return;
     }
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(
-        localize.t('commands.avatar.url', {
-          url: this.user.displayAvatarURL({ size: 256 })
-        })
-      );
-    }
+    reply(
+      message,
+      localize.t('commands.avatar.url', {
+        url: this.user.displayAvatarURL({ size: 256 })
+      })
+    );
   }
 }

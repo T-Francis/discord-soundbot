@@ -5,6 +5,7 @@ import https from 'https';
 
 import { UnspecificError } from '~/util/Errors';
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import AttachmentValidator from '../validator/AttachmentValidator';
 import BaseDownloader from './BaseDownloader';
@@ -36,9 +37,7 @@ export default class AttachmentDownloader extends BaseDownloader {
 
       // NOTE: Checked for attachment name during validation
       const name = attachment.name!.split('.')[0];
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.add.success', { name }));
-      }
+      reply(message, localize.t('commands.add.success', { name }));
     }
   }
 

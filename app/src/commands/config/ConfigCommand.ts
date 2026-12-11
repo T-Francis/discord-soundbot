@@ -1,6 +1,7 @@
 import { ClientUser, Message } from 'discord.js';
 
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import BaseConfigCommand from '../base/ConfigCommand';
 import UserCommand from '../base/UserCommand';
@@ -19,29 +20,21 @@ export class ConfigCommand extends BaseConfigCommand implements UserCommand {
 
   public run(message: Message, params: string[]) {
     if (params.length < this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
     const [field, ...value] = params;
 
     if (!this.config.has(field)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.config.notFound', { field }));
-      }
+      reply(message, localize.t('commands.config.notFound', { field }));
       return;
     }
 
     const configValue = this.config.set(field, value)!;
     this.postProcess(field);
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(
-        localize.t('commands.config.success', { field, value: configValue.toString() })
-      );
-    }
+    reply(message, localize.t('commands.config.success', { field, value: configValue.toString() }));
   }
 
   private postProcess(field: string) {

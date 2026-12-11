@@ -4,6 +4,7 @@ import fs from 'fs';
 import * as sounds from '~/util/db/Sounds';
 import localize from '~/util/i18n/localize';
 import { existsSound, getPathForSound } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -15,17 +16,13 @@ export class RemoveCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length !== this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
     const sound = params.shift()!;
     if (!existsSound(sound)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.remove.notFound', { sound }));
-      }
+      reply(message, localize.t('commands.remove.notFound', { sound }));
       return;
     }
 
@@ -33,8 +30,6 @@ export class RemoveCommand extends Command {
     fs.unlinkSync(file);
     sounds.remove(sound);
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(localize.t('commands.remove.success', { sound }));
-    }
+    reply(message, localize.t('commands.remove.success', { sound }));
   }
 }

@@ -6,6 +6,7 @@ import ytdl from 'ytdl-core';
 
 import getSecondsFromTime from '~/util/getSecondsFromTime';
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import DownloadOptions, { ConvertOptions } from '../CommandOptions';
 import YoutubeValidator from '../validator/YoutubeValidator';
@@ -29,9 +30,7 @@ export default class YoutubeDownloader extends BaseDownloader {
     try {
       this.validator.validate(soundName, url);
       await this.addSound({ end, soundName, start, url });
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.add.success', { name: soundName }));
-      }
+      reply(message, localize.t('commands.add.success', { name: soundName }));
     } catch (error) {
       this.handleError(message, error as Error);
     }

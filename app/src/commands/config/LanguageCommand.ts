@@ -1,6 +1,7 @@
 import { Collection, EmbedBuilder, Message } from 'discord.js';
 
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import ConfigCommand from '../base/ConfigCommand';
 
@@ -25,20 +26,17 @@ export class LanguageCommand extends ConfigCommand {
       this.getLanguageMap().findKey((value, key) => [key, value].includes(chosenLanguage));
 
     if (!language) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send({ embeds: [this.help()] });
-      }
+      reply(message, { embeds: [this.help()] });
       return;
     }
 
     this.config.set('language', [language]);
     localize.setLocale(language);
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(
-        localize.t('commands.lang.success', { flag: FLAGS[language], language: chosenLanguage })
-      );
-    }
+    reply(
+      message,
+      localize.t('commands.lang.success', { flag: FLAGS[language], language: chosenLanguage })
+    );
   }
 
   private help() {

@@ -3,6 +3,7 @@ import { Message } from 'discord.js';
 import * as sounds from '~/util/db/Sounds';
 import localize from '~/util/i18n/localize';
 import { getSounds } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -14,17 +15,13 @@ export class TagCommand extends Command {
 
   public run(message: Message, params: string[]) {
     if (params.length < this.numberOfParameters) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(this.usage);
-      }
+      reply(message, this.usage);
       return;
     }
 
     const sound = params.shift()!;
     if (!getSounds().includes(sound)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.tag.notFound', { sound }));
-      }
+      reply(message, localize.t('commands.tag.notFound', { sound }));
       return;
     }
 

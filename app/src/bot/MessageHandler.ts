@@ -6,6 +6,7 @@ import userHasElevatedRole from '~/commands/util/userHasElevatedRole';
 import { config } from '~/util/Container';
 import * as ignoreList from '~/util/db/IgnoreList';
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 
 import CommandCollection from './CommandCollection';
 
@@ -39,9 +40,7 @@ export default class MessageHandler {
     const commandToRun = this.commands.get(command);
 
     if (commandToRun.elevated && !userHasElevatedRole(message.member)) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('errors.unauthorized'));
-      }
+      reply(message, localize.t('errors.unauthorized'));
       return;
     }
 

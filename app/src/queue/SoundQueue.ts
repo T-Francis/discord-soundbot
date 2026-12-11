@@ -14,6 +14,7 @@ import { Message } from 'discord.js';
 import Config from '~/config/Config';
 import * as sounds from '~/util/db/Sounds';
 import localize from '~/util/i18n/localize';
+import reply from '~/util/reply';
 import { getPathForSound } from '~/util/SoundUtil';
 
 import ChannelTimeout from './ChannelTimeout';
@@ -143,9 +144,7 @@ export default class SoundQueue {
 
   private async handleError(error: { code: string }) {
     if (error.code === 'VOICE_JOIN_CHANNEL' && this.currentSound?.message) {
-      if ('send' in this.currentSound.message.channel && typeof this.currentSound.message.channel.send === 'function') {
-        await this.currentSound.message.channel.send(localize.t('errors.permissions'));
-      }
+      await reply(this.currentSound.message, localize.t('errors.permissions'));
       process.exit();
     }
 

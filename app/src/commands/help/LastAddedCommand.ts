@@ -2,6 +2,7 @@ import { Message } from 'discord.js';
 import fs from 'fs';
 
 import { getPathForSound, getSoundsWithExtension } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 
@@ -10,9 +11,7 @@ export class LastAddedCommand extends Command {
   private readonly amount = 5;
 
   public run(message: Message) {
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(['```', ...this.getLastAddedSounds(), '```'].join('\n'));
-    }
+    reply(message, ['```', ...this.getLastAddedSounds(), '```'].join('\n'));
   }
 
   private getLastAddedSounds() {

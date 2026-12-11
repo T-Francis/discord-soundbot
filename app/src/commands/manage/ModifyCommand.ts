@@ -7,6 +7,7 @@ import { FormatError } from '~/util/Errors';
 import getSecondsFromTime from '~/util/getSecondsFromTime';
 import localize from '~/util/i18n/localize';
 import { existsSound, getExtensionForSound } from '~/util/SoundUtil';
+import reply from '~/util/reply';
 
 import Command from '../base/Command';
 import ErrorParams from './modify/ErrorParams';
@@ -24,9 +25,7 @@ export class ModifyCommand extends Command {
 
     const options = MODIFIER_OPTIONS[modifier];
     if (!options) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.modify.notFound', { modifier }));
-      }
+      reply(message, localize.t('commands.modify.notFound', { modifier }));
       return;
     }
 
@@ -34,9 +33,7 @@ export class ModifyCommand extends Command {
       commandParams.length < options.parameters.min ||
       commandParams.length > options.parameters.max
     ) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(options.usage);
-      }
+      reply(message, options.usage);
       return;
     }
 
@@ -45,9 +42,7 @@ export class ModifyCommand extends Command {
     try {
       await this.performModification(fileInfo, modifier, commandParams);
       await this.replace(fileInfo);
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(localize.t('commands.modify.success', { modifier, sound }));
-      }
+      reply(message, localize.t('commands.modify.success', { modifier, sound }));
     } catch (error) {
       this.handleError(message, error as Error, { modifier, sound });
     }
@@ -111,14 +106,10 @@ export class ModifyCommand extends Command {
 
   private handleError(message: Message, error: Error, { modifier, sound }: ErrorParams) {
     if (error instanceof FormatError) {
-      if ('send' in message.channel && typeof message.channel.send === 'function') {
-        message.channel.send(error.message);
-      }
+      reply(message, error.message);
       return;
     }
 
-    if ('send' in message.channel && typeof message.channel.send === 'function') {
-      message.channel.send(localize.t('commands.modify.error', { modifier, sound }));
-    }
+    reply(message, localize.t('commands.modify.error', { modifier, sound }));
   }
 }
