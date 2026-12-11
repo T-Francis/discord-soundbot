@@ -28,4 +28,9 @@ export async function initDb() {
   await connection.write();
 }
 
+// Writes are not awaited by callers: a failed write is logged here instead of crashing the process.
+export function save() {
+  connection.write().catch(err => console.error('Could not write db.json:', err));
+}
+
 export default connection;

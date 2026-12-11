@@ -1,4 +1,4 @@
-import connection from '../connection';
+import connection, { save } from '../connection';
 import { add, exists, remove } from '../IgnoreList';
 
 jest.mock('../connection');
@@ -21,7 +21,7 @@ describe('IgnoreList', () => {
     add(userId);
 
     expect(connection.data.ignoreList).toEqual([userId]);
-    expect(connection.write).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
   });
 
   it('removes users', () => {

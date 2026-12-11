@@ -11,5 +11,6 @@ const connection = {
 };
 
 export const initDb = jest.fn();
+export const save = jest.fn();
 
 export default connection;

@@ -1,4 +1,4 @@
-import connection from './connection';
+import connection, { save } from './connection';
 import Sound from './models/Sound';
 
 const all = () => connection.data.sounds as Sound[];
@@ -9,13 +9,13 @@ const addSingleTag = (sound: string, tag: string) => {
   if (!soundObj) return;
   if (soundObj.tags.includes(tag)) return;
   soundObj.tags.push(tag);
-  connection.write();
+  save();
 };
 
 export const exists = (name: string) => !!findByName(name);
 export const add = (sound: string) => {
   all().push(new Sound(sound));
-  connection.write();
+  save();
 };
 
 export const rename = (oldName: string, newName: string) => {
@@ -27,7 +27,7 @@ export const rename = (oldName: string, newName: string) => {
     const updated = new Sound(newName);
     Object.assign(updated, { tags: [...soundObj.tags], count: soundObj.count });
     soundsArr[idx] = updated;
-    connection.write();
+    save();
   }
 };
 
@@ -36,7 +36,7 @@ export const remove = (name: string) => {
   const idx = soundsArr.findIndex((s: Sound) => s.name === name);
   if (idx !== -1) {
     soundsArr.splice(idx, 1);
-    connection.write();
+    save();
   }
 };
 
@@ -54,7 +54,7 @@ export const incrementCount = (sound: string) => {
     const idx = soundsArr.findIndex((s: Sound) => s.name === soundObj!.name);
     if (idx !== -1) {
       soundsArr[idx] = updated;
-      connection.write();
+      save();
     }
   }
 };
@@ -84,7 +84,7 @@ export const clearTags = (sound: string) => {
   const idx = soundsArr.findIndex((s: Sound) => s.name === soundObj.name);
   if (idx !== -1) {
     soundsArr[idx] = updated;
-    connection.write();
+    save();
   }
 };
 
